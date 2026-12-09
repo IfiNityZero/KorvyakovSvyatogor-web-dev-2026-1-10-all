@@ -27,7 +27,16 @@ function selectDish(keyword) {
     // выделяем выбранную карточку в пределах её категории
     const cards = document.querySelectorAll('.dishes[data-category="' + dish.category + '"] .dish');
     cards.forEach(card => {
-        card.classList.toggle('dish--selected', card.dataset.dish === dish.keyword);
+        const isSelected = card.dataset.dish === dish.keyword;
+
+        // подсветка карточки
+        card.classList.toggle('dish--selected', isSelected);
+
+        // меняем текст на кнопке
+        const button = card.querySelector('.dish__button');
+        if (button) {
+            button.textContent = isSelected ? 'Добавлено' : 'Добавить';
+        }
     });
 
     updateHiddenFields();
